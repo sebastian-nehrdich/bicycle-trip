@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Von irgendwo nach nirgendwo — by bicycle from Germany to India and Nepal, 2010–2012</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+
+<aside id="panel">
+  <button id="panel-toggle" title="Hide / show panel" aria-label="Toggle panel">‹</button>
+  <div id="panel-scroll">
+    <section id="home">
+      <header>
+        <p class="kicker">Reiseblog · 2010 – 2012</p>
+        <h1>Von irgendwo nach nirgendwo</h1>
+        <p class="lede">Four friends leave a village near Osnabrück on bicycles in August 2010. The group splits, meets again, and one of them keeps going, through Iran, the Pamir and Pakistan, to India and Nepal. This is one rider's blog, his photos and the route, put back on a map.</p>
+      </header>
+      <p id="stats-link" hidden><a href="stats.html">The journey in numbers →</a></p>
+      <div id="people"></div>
+      <div id="layers">
+        <label><input type="checkbox" id="lay-photos" checked> photos</label>
+        <label><input type="checkbox" id="lay-stops" checked> stops</label>
+        <label><input type="checkbox" id="lay-posts" checked> blog posts</label>
+        <label id="lay-wx-l" hidden title="Rain and frost along the route, from weather archives"><input type="checkbox" id="lay-wx"> weather</label>
+        <label><input type="checkbox" id="lay-follow"> follow</label>
+        <select id="basemap" title="Base map">
+          <option value="voyager">Map</option>
+          <option value="topo">Terrain</option>
+          <option value="sat">Satellite</option>
+        </select>
+      </div>
+      <h2 class="section">The blog <span id="post-count"></span></h2>
+      <ol id="postlist"></ol>
+      <footer id="about"></footer>
+    </section>
+    <article id="reader" hidden></article>
+  </div>
+</aside>
+
+<div id="bottom">
+  <div id="strip"></div>
+  <div id="timeline">
+    <button id="play" title="Play / pause (space)" aria-label="Play">▶</button>
+    <select id="speed" title="Playback speed">
+      <option value="2">slow</option>
+      <option value="6" selected>normal</option>
+      <option value="20">fast</option>
+    </select>
+    <div id="date"><b></b><span></span></div>
+    <div id="track"><canvas id="tl"></canvas><div id="cursor"></div><div id="tl-tip" hidden></div></div>
+  </div>
+</div>
+
+<div id="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-prev" aria-label="Previous">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" aria-label="Next">›</button>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
